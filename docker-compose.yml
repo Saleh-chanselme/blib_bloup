@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ping_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${PWD}/backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ping_frontend
+    ports:
+      - "8501:8501"
+    volumes:
+      - ${PWD}/frontend:/app
+    environment:
+      - API_URL=http://backend:8000/ping
+    depends_on:
+      - backend
